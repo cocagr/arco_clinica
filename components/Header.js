@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, useWindowDimensions, Animated } from 'react-native';
 import { COLORS, FONTS } from '../constants/theme';
 
@@ -6,24 +6,27 @@ export default function Header({ scrollY }) {
   const { width, height } = useWindowDimensions();
   const isMobile = width < 768;
 
-  const SCROLL_DISTANCE = height * 0.5; 
+  const SCROLL_DISTANCE = isMobile ? height * 0.4 : height * 0.6; 
 
   const logoScale = scrollY.interpolate({
     inputRange: [0, SCROLL_DISTANCE],
-    outputRange: [isMobile ? 2.5 : 3.5, 1], 
+    outputRange: [isMobile ? 2.2 : 3.5, 1], 
     extrapolate: 'clamp',
   });
 
   const logoTranslateY = scrollY.interpolate({
     inputRange: [0, SCROLL_DISTANCE],
-    outputRange: [(height / 2) - 50, 0],
+    outputRange: [(height / 2) - (isMobile ? 60 : 80), 0],
     extrapolate: 'clamp',
   });
 
-  const centerOffset = (width / 2) - (width * 0.05) - (isMobile ? 40 : 60);
+  const paddingLeft = width * 0.05;
+  const logoEstimatedWidth = 80; // Ancho aproximado del texto
+  const moveX = (width / 2) - paddingLeft - (logoEstimatedWidth / 2);
+
   const logoTranslateX = scrollY.interpolate({
     inputRange: [0, SCROLL_DISTANCE],
-    outputRange: [centerOffset, 0],
+    outputRange: [moveX, 0],
     extrapolate: 'clamp',
   });
 
@@ -34,17 +37,16 @@ export default function Header({ scrollY }) {
   });
 
   const bgOpacity = scrollY.interpolate({
-    inputRange: [SCROLL_DISTANCE * 0.6, SCROLL_DISTANCE],
+    inputRange: [SCROLL_DISTANCE * 0.8, SCROLL_DISTANCE],
     outputRange: [0, 1],
     extrapolate: 'clamp',
   });
 
   return (
-    <View style={styles.headerWrapper}>
+    <View style={styles.headerWrapper} pointerEvents="box-none">
       <Animated.View style={[StyleSheet.absoluteFill, { backgroundColor: COLORS.fondoCrema, opacity: bgOpacity }]} />
       
-      <View style={[styles.navbar, isMobile && styles.navbarMobile]}>
-        {/* LOGO ANIMADO */}
+      <View style={styles.navbar}>
         <Animated.View 
           style={[
             styles.logoContainer,
@@ -62,7 +64,7 @@ export default function Header({ scrollY }) {
         </Animated.View>
 
         {!isMobile && (
-          <Animated.View style={[styles.navLinks, { opacity: menuOpacity }]}>
+          <Animated.View style={[styles.navLinks, { opacity: menuOpacity }]} pointerEvents={menuOpacity === 0 ? 'none' : 'auto'}>
             <TouchableOpacity><Text style={styles.navText}>Especialidades</Text></TouchableOpacity>
             <TouchableOpacity><Text style={styles.navText}>Filosofía</Text></TouchableOpacity>
             <TouchableOpacity><Text style={styles.navText}>Instalaciones</Text></TouchableOpacity>
@@ -70,9 +72,11 @@ export default function Header({ scrollY }) {
           </Animated.View>
         )}
 
-        <Animated.View style={{ opacity: menuOpacity }}>
-          <TouchableOpacity style={styles.btnPrimary}>
-            <Text style={styles.btnPrimaryText}>Pedir Cita</Text>
+        <Animated.View style={{ opacity: menuOpacity }} pointerEvents={menuOpacity === 0 ? 'none' : 'auto'}>
+          <TouchableOpacity style={[styles.btnPrimary, isMobile && styles.btnPrimaryMobile]}>
+            <Text style={[styles.btnPrimaryText, isMobile && styles.btnPrimaryTextMobile]}>
+              {isMobile ? 'Cita' : 'Pedir Cita'}
+            </Text>
           </TouchableOpacity>
         </Animated.View>
       </View>
@@ -93,15 +97,11 @@ const styles = StyleSheet.create({
     justifyContent: 'space-between',
     alignItems: 'center',
     paddingHorizontal: '5%',
-    paddingVertical: 20,
-  },
-  navbarMobile: {
-    flexDirection: 'column',
-    gap: 15,
+    paddingVertical: 15,
   },
   logoContainer: {
     alignItems: 'flex-start',
-    transformOrigin: 'center center', 
+    transformOrigin: 'center left',
   },
   brandName: {
     fontFamily: FONTS.light,
@@ -130,6 +130,10 @@ const styles = StyleSheet.create({
     paddingHorizontal: 20,
     borderRadius: 4,
   },
+  btnPrimaryMobile: {
+    paddingVertical: 8,
+    paddingHorizontal: 14,
+  },
   btnPrimaryText: {
     color: COLORS.blanco,
     fontFamily: FONTS.medium,
@@ -137,4 +141,7 @@ const styles = StyleSheet.create({
     letterSpacing: 1,
     textTransform: 'uppercase',
   },
+  btnPrimaryTextMobile: {
+    fontSize: 11,
+  }
 });
