@@ -32,10 +32,7 @@ export default function Hero({ onPedirCita }) {
         <Text style={styles.heroTitle}>Cuidamos lo que te mueve</Text>
         <Text style={styles.slogan}>Especialistas en el manejo integral de salud y riesgo cardiovascular.</Text>
         <Text style={styles.heroDescription}>
-          
         </Text>
-        
-        // 2. Añade onPress={onPedirCita} al botón "Solicitar Cita Online":
         <View style={[styles.buttonGroup, isMobile && styles.buttonGroupMobile]}>
           <TouchableOpacity onPress={onPedirCita} style={styles.btnPrimaryLarge}>
             <Text style={styles.btnPrimaryText}>Solicitar Cita Online</Text>
