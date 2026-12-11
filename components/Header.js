@@ -2,7 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { StyleSheet, Text, View, TouchableOpacity, useWindowDimensions, Animated } from 'react-native';
 import { COLORS, FONTS } from '../constants/theme';
 
-export default function Header({ scrollY }) {
+export default function Header({ scrollY, onPedirCita }) {
   const { width, height } = useWindowDimensions();
   const isMobile = width < 768;
 
@@ -73,7 +73,10 @@ export default function Header({ scrollY }) {
         )}
 
         <Animated.View style={{ opacity: menuOpacity }} pointerEvents={menuOpacity === 0 ? 'none' : 'auto'}>
-          <TouchableOpacity style={[styles.btnPrimary, isMobile && styles.btnPrimaryMobile]}>
+          <TouchableOpacity 
+            onPress={onPedirCita}
+            style={[styles.btnPrimary, isMobile && styles.btnPrimaryMobile]}
+          >
             <Text style={[styles.btnPrimaryText, isMobile && styles.btnPrimaryTextMobile]}>
               {isMobile ? 'Cita' : 'Pedir Cita'}
             </Text>

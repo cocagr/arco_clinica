@@ -1,4 +1,4 @@
-import React, { useRef } from 'react';
+import React, { useRef, useState } from 'react';
 import { StyleSheet, SafeAreaView, Animated, View, useWindowDimensions } from 'react-native';
 import { 
   useFonts, 
@@ -14,8 +14,10 @@ import { COLORS } from './constants/theme';
 import Header from './components/Header';
 import Hero from './components/Hero';
 import Specialities from './components/Specialities';
+import WipToast from './components/WipToast';
 
 export default function App() {
+  const [wipVisible, setWipVisible] = useState(false);
   const { height } = useWindowDimensions();
   const scrollY = useRef(new Animated.Value(0)).current;
 
@@ -32,7 +34,7 @@ export default function App() {
 
   return (
     <SafeAreaView style={styles.container}>
-      <Header scrollY={scrollY} />
+      <Header scrollY={scrollY} onPedirCita={() => setWipVisible(true)} />
 
       <Animated.ScrollView 
         contentContainerStyle={styles.scrollContainer}
@@ -43,9 +45,11 @@ export default function App() {
         scrollEventThrottle={16}
       >
         <View style={{ height: height, width: '100%', backgroundColor: COLORS.fondoCrema }} />
-        <Hero />
+        <Hero onPedirCita={() => setWipVisible(true)} />
         <Specialities />
       </Animated.ScrollView>
+
+      <WipToast visible={wipVisible} onClose={() => setWipVisible(false)} />
     </SafeAreaView>
   );
 }

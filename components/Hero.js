@@ -7,7 +7,7 @@ const backgroundImages = [
   'https://images.unsplash.com/photo-1579684385127-1ef15d508118?q=80&w=2000&auto=format&fit=crop'
 ];
 
-export default function Hero() {
+export default function Hero({ onPedirCita }) {
   const { width } = useWindowDimensions();
   const isMobile = width < 768;
   const [currentImageIndex, setCurrentImageIndex] = useState(0);
@@ -35,8 +35,9 @@ export default function Hero() {
           
         </Text>
         
+        // 2. Añade onPress={onPedirCita} al botón "Solicitar Cita Online":
         <View style={[styles.buttonGroup, isMobile && styles.buttonGroupMobile]}>
-          <TouchableOpacity style={styles.btnPrimaryLarge}>
+          <TouchableOpacity onPress={onPedirCita} style={styles.btnPrimaryLarge}>
             <Text style={styles.btnPrimaryText}>Solicitar Cita Online</Text>
           </TouchableOpacity>
           <TouchableOpacity style={styles.btnOutlineLarge}>
